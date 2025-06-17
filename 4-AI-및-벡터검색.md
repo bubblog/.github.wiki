@@ -1,6 +1,7 @@
 블로그 글을 가져오는 sql문 테스트
 
 1. 유저 아이디로 먼저 필터링 후 조인
+```
 -- CTE-based version
 EXPLAIN ANALYZE
 WITH
@@ -32,8 +33,9 @@ JOIN post_title_embeddings pte
 CROSS JOIN query_vec qv
 ORDER BY similarity_score DESC
 LIMIT 5;
-
+```
 2. 조인후 유저 아이디로 필터링
+```
 -- “Brute‐force” join version
 EXPLAIN ANALYZE
 WITH query_vec AS (
@@ -58,6 +60,7 @@ CROSS JOIN query_vec qv
 WHERE bp.user_id = '4fd1a59d-0eeb-4fab-b75c-2ad40356b5ad'
 ORDER BY similarity_score DESC
 LIMIT 5;
+```
 
 본문 임베딩 청크(post_chunks): 30개, 제목 청크(post_title_embeddings): 9개 기준
 1. Planning Time: 0.469 ms
