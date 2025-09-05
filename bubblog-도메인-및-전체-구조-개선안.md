@@ -51,7 +51,8 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-...```
+...
+```
 
 
 ### ec2 서버 2
