@@ -94,3 +94,12 @@ EC2-2 (보안그룹 인바운드: 8000, 소스 = EC2-1 IP만)
  ├─ AI Backend :8000 (Docker, SSE/스트리밍)
  └─ Postgres(pgvector) (내부 전용)
 ```
+
+# 개선안
+
+서브 도메인 
+bubblog.kro.kr를 
+프론트: bubblog.kro.kr
+백엔드: api.bubblog.kro.kr
+Ai서버: ai.bubblog.kro.kr
+
