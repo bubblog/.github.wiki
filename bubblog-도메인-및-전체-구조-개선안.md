@@ -17,40 +17,41 @@ spring 블로그 백엔드 서버 가동 중(docker) port:8080
 
 **nginx**
 - spring 블로그 백엔드 서버, ai 백엔드 서버 두개의 서버 리버스 프록시 
-`server {`
-    `server_name bubblog.kro.kr;`
+```
+server {
+    server_name bubblog.kro.kr;
 
-    `location /api/ {`
-        `proxy_pass http://localhost:8080;`
+    location /api/ {
+        proxy_pass http://localhost:8080;
 
-        `proxy_set_header Host $host;`
-        `proxy_set_header X-Real-IP $remote_addr;`
-        `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
-        `proxy_set_header X-Forwarded-Proto $scheme;`
-    `}`
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
 
-    `location /ai/ {`
-        `proxy_pass http://43.200.169.205:8000;`
+    location /ai/ {
+        proxy_pass http://43.200.169.205:8000;
 
-	`# HTTP/1.1 으로 업그레이드 (지속적 연결)`
-        `proxy_http_version 1.1;`
-        `proxy_set_header Connection "";`
+	# HTTP/1.1 으로 업그레이드 (지속적 연결)
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
 
-        `# 스트리밍 응답을 위해 버퍼링 해제`
-        `proxy_buffering off;`
-        `proxy_cache off;`
+        # 스트리밍 응답을 위해 버퍼링 해제
+        proxy_buffering off;
+        proxy_cache off;
 
-        `# 타임아웃 연장`
-        `proxy_read_timeout 3600s;`
-        `proxy_send_timeout 3600s;`
+        # 타임아웃 연장
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
 
-        `proxy_set_header Host $host;`
-        `proxy_set_header X-Real-IP $remote_addr;`
-        `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
-        `proxy_set_header X-Forwarded-Proto $scheme;`
-    `}`
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
 
-`...`
+...```
 
 
 ### ec2 서버 2
