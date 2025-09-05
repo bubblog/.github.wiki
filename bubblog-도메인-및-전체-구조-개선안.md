@@ -1,6 +1,6 @@
 현재 버블로그는 아래의 도메인, 배포 호스팅 서비스와 서버로 구동중이다.
 ## 발급한 도메인 
-bubblog.kr
+bubblog.kro.kr
 
 ## vercel 
 - 프론트 엔드 Next.js -> vercel의 자동 도메인 사용
