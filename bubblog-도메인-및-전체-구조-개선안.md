@@ -77,6 +77,7 @@ ai 백엔드 서버 가동중 port:8000
 
 **즉, ec2서버 2는 ec2서버 1의 엔진엑스에 의한 http요청과 ec2서버의 spring서버의 http요청을 처리**
 
+```
 사용자 브라우저
  ├─ 접속: https://bubblog-fe.vercel.app (Vercel 자동 도메인)
  │    └─ API/AI 호출: https://bubblog.kro.kr/[api|ai]/*
@@ -92,3 +93,4 @@ EC2-1 (보안그룹 인바운드: 443)
 EC2-2 (보안그룹 인바운드: 8000, 소스 = EC2-1 IP만)
  ├─ AI Backend :8000 (Docker, SSE/스트리밍)
  └─ Postgres(pgvector) (내부 전용)
+```
