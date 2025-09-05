@@ -97,7 +97,7 @@ EC2-2 (보안그룹 인바운드: 8000, 소스 = EC2-1 IP만)
 
 # 개선안
 
-서브 도메인 
+## 서브 도메인 
 bubblog.kro.kr를 
 
 프론트: bubblog.kro.kr
