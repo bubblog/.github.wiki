@@ -12,6 +12,7 @@
 -- 카프카 통신이 로컬에서는 localhost로 외부 통신 가능하게 하기 위해서, 운영환경에서는 고유 IP로 외부 통신하므로.
 
 3️⃣ `spring-kafka` 의존성 추가
+
 '''java
 implementation 'org.springframework.kafka:spring-kafka'
 '''
@@ -19,6 +20,7 @@ implementation 'org.springframework.kafka:spring-kafka'
 4️⃣ 카프카 프로듀서 설정 클래스 작성 (KafkaProducerConfig)
 
 5️⃣ 카프카 프로듀서 서비스 작성 (KafkaProducerService)
+
 '''java
 @Slf4j
 @Service
@@ -32,7 +34,8 @@ public class KafkaProducerService {
         log.info("Sending message to Kafka topic: {}, message: {}", topic, message);
         kafkaTemplate.send(topic, message);
     }
-}'''
+}
+'''
 
 6️⃣ BlogPostService 코드에서 게시글 생성/수정 부분을 리팩토링
 - 토픽 이름을 지정
