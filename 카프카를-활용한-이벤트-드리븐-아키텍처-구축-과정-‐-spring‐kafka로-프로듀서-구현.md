@@ -5,6 +5,7 @@
 1️⃣ Kafka를 도커로 설치해 기존 프로젝트와 컴포즈한다.
 - EC2 서버의 docker-compose.yml과 동일 위치에 있는 .env 파일에 KAFKA_HOST(kafka), KAFKA_PORT(9092), KAFKA_HOST_IP(EC2 서버 IP), SPRING_KAFKA_BOOTSTRAP_SERVERS(kafka:9092)를 추가한다.
 - 두 서버(블로그 서버 & AI 서버) 각각 AWS 보안 그룹을 설정해준다.
+
 2️⃣ docker-compose.yml 파일에 kafka 관련 내용을 추가한다.
 - 스프링 부트 프로젝트에서는 다음과 같은 이유로 docker-compose.yml 파일을 로컬용과 운영용으로 구분했다.
 -- Spring Boot에 대한 실행이 로컬에서는 IDE로 직접 실행하지만, 운영환경에서는 Docker 컨테이너로 실행함.
