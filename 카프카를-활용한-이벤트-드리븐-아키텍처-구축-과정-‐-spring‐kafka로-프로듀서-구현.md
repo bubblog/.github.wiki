@@ -13,18 +13,14 @@
 
 3️⃣ `spring-kafka` 의존성 추가
 
-'''java
+```java
 implementation 'org.springframework.kafka:spring-kafka'
-'''
+```
 
 4️⃣ 카프카 프로듀서 설정 클래스 작성 (KafkaProducerConfig)
 
 5️⃣ 카프카 프로듀서 서비스 작성 (KafkaProducerService)
-
-'''java
-@Slf4j
-@Service
-@RequiredArgsConstructor
+```java
 public class KafkaProducerService {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
@@ -35,12 +31,12 @@ public class KafkaProducerService {
         kafkaTemplate.send(topic, message);
     }
 }
-'''
+```
 
 6️⃣ BlogPostService 코드에서 게시글 생성/수정 부분을 리팩토링
 - 토픽 이름을 지정
 - 기존 webclient 전송 로직을 지우고 Kafka Producer 호출
-'''java
+```java
 // 제목과 내용 임베딩 요청 메세지 생성
 EmbeddingRequestKafkaDTO titleRequest = new EmbeddingRequestKafkaDTO(post.getId(), post.getTitle(), EmbeddingType.TITLE);
 EmbeddingRequestKafkaDTO contentRequest = new EmbeddingRequestKafkaDTO(post.getId(), post.getContent(), EmbeddingType.CONTENT);
@@ -48,12 +44,12 @@ EmbeddingRequestKafkaDTO contentRequest = new EmbeddingRequestKafkaDTO(post.getI
 // 메세지 발송
 kafkaProducerService.sendMessage(KAFKA_TOPIC, titleRequest);
 kafkaProducerService.sendMessage(KAFKA_TOPIC, contentRequest);
-'''
+```
 
 7️⃣ 컨테이너 실행 및 확인
-'''bash
+```bash
 docker-compose -f docker-compose.local.yml up -d
-'''
+```
 
 ### 카프카 내용 확인
 스크립트 명령어로 확인
