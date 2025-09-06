@@ -32,8 +32,7 @@ public class KafkaProducerService {
         log.info("Sending message to Kafka topic: {}, message: {}", topic, message);
         kafkaTemplate.send(topic, message);
     }
-}
-'''
+}'''
 
 6️⃣ BlogPostService 코드에서 게시글 생성/수정 부분을 리팩토링
 - 토픽 이름을 지정
