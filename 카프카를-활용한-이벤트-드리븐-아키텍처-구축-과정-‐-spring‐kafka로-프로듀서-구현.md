@@ -10,11 +10,14 @@
 - 스프링 부트 프로젝트에서는 다음과 같은 이유로 docker-compose.yml 파일을 로컬용과 운영용으로 구분했다.
 -- Spring Boot에 대한 실행이 로컬에서는 IDE로 직접 실행하지만, 운영환경에서는 Docker 컨테이너로 실행함.
 -- 카프카 통신이 로컬에서는 localhost로 외부 통신 가능하게 하기 위해서, 운영환경에서는 고유 IP로 외부 통신하므로.
+
 3️⃣ `spring-kafka` 의존성 추가
 '''java
 implementation 'org.springframework.kafka:spring-kafka'
 '''
+
 4️⃣ 카프카 프로듀서 설정 클래스 작성 (KafkaProducerConfig)
+
 5️⃣ 카프카 프로듀서 서비스 작성 (KafkaProducerService)
 '''java
 @Slf4j
@@ -31,6 +34,7 @@ public class KafkaProducerService {
     }
 }
 '''
+
 6️⃣ BlogPostService 코드에서 게시글 생성/수정 부분을 리팩토링
 - 토픽 이름을 지정
 - 기존 webclient 전송 로직을 지우고 Kafka Producer 호출
@@ -43,6 +47,7 @@ EmbeddingRequestKafkaDTO contentRequest = new EmbeddingRequestKafkaDTO(post.getI
 kafkaProducerService.sendMessage(KAFKA_TOPIC, titleRequest);
 kafkaProducerService.sendMessage(KAFKA_TOPIC, contentRequest);
 '''
+
 7️⃣ 컨테이너 실행 및 확인
 '''bash
 docker-compose -f docker-compose.local.yml up -d
