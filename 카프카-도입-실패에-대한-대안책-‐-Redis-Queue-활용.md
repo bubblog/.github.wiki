@@ -34,7 +34,7 @@ public class EmbeddingProducer {
 import Redis from 'ioredis';
 const redis = new Redis({ host: 'redis', port: 6379 });
 
-async function processEmbeddingQueue() {  // 비동
+async function processEmbeddingQueue() {  // 비동기
   while (true) {
     // BRPOP: 큐에 데이터가 들어올 때까지 대기
     const result = await redis.brpop('embedding:queue', 0);
